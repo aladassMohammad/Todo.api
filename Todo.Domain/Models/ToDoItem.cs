@@ -1,6 +1,7 @@
 ﻿namespace Todo.Domain.Models
 {
-        public enum ToDoStatus
+    //enums should be in separate file 
+    public enum ToDoStatus
         {
             Pending,
             InProgress,

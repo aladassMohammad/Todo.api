@@ -11,6 +11,7 @@ namespace Todo.Application.Interfaces.ITodo
         Task<ToDoItemDto?> GetByIdAsync(int id);
         Task<List<ToDoItemDto>> SearchAsync(SearchToDoDto dto);
         Task<ToDoItemDto?> ChangeStatusAsync(int id);
+        //moved attachment related methods to separate interface and implementation
         Task<int> UploadAttachment(IFormFile files);
     }
 }

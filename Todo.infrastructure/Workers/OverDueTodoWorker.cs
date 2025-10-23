@@ -26,6 +26,8 @@ namespace Todo.infrastructure.Workers
                 {
                     var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
+                    // fetch the data by pagination to avoid large data load in memory
+                    // and you can process them in batches
                     var overdueTodos = dbContext.ToDoItems
                         .Where(x => x.DueDate < DateTime.Now && x.Status != ToDoStatus.Completed)
                         .ToList();

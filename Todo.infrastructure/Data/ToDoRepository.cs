@@ -14,6 +14,7 @@ namespace Todo.infrastructure.Data
             this.dbContext = dbContext;
         }
 
+        //avoid list all data , use pagination 
         public async Task<List<ToDoItem>> GetAllAsync() =>
             await dbContext.ToDoItems.ToListAsync();
 
@@ -46,7 +47,7 @@ namespace Todo.infrastructure.Data
             string? title, ToDoStatus? status, string? desc, DateTime? fromDate, DateTime? toDate)
         {
             var query = dbContext.ToDoItems.AsQueryable();
-
+            // as AsNoTracking can be applied once after building the query
             if (!string.IsNullOrWhiteSpace(title))
                 query = query.Where(x => x.Title.Contains(title)).AsNoTracking();
 

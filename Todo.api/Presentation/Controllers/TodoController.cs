@@ -34,6 +34,7 @@ namespace Todo.api.Presentation.Controllers
             var item = await _toDoService.GetByIdAsync(id);
             if (item == null)
                 return NotFound();
+            //all magic string should be moved to constants file
             if (item.UserId != GetUserId() && !User.IsInRole("Admin"))
                 return Forbid("You are not authorized to access this ToDo item.");
 
@@ -48,6 +49,7 @@ namespace Todo.api.Presentation.Controllers
             return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
         }
 
+        //attachments endpoints should be moved to a separate controller 
         [HttpPost("attachments/upload")]
         public async Task<IActionResult> UploadAttachment([FromForm] FileUploadDto dto)
         {
@@ -112,6 +114,7 @@ namespace Todo.api.Presentation.Controllers
         [HttpPut("{id:int}/ChangeStatus")]
         public async Task<IActionResult> ChangeStatus(int id)
         {
+            // below logic of find then update should in service layer (all API's please )
             var item = await _toDoService.GetByIdAsync(id);
             if (item == null)
                 return NotFound("No ToDo item found with the given ID.");
